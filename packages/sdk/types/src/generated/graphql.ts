@@ -880,13 +880,19 @@ export interface GeinsCpqOptionGroupTypeType {
   description?: Maybe<Scalars['String']['output']>;
   /** The option group id */
   id?: Maybe<Scalars['String']['output']>;
-  /** The highest quantity an option in this group takes */
+  /**
+   * The highest quantity an option in this group takes
+   * @deprecated Use minQuantity and maxQuantity on each option.
+   */
   maxQuantity?: Maybe<Scalars['Decimal']['output']>;
   /** How many options may be selected at once. One means the group is single-select. */
   maxSelections?: Maybe<Scalars['Int']['output']>;
   /** Messages about this option group */
   messages?: Maybe<Array<Maybe<GeinsCpqMessageTypeType>>>;
-  /** The lowest quantity an option in this group takes */
+  /**
+   * The lowest quantity an option in this group takes
+   * @deprecated Use minQuantity and maxQuantity on each option.
+   */
   minQuantity?: Maybe<Scalars['Decimal']['output']>;
   /** How many options have to be selected */
   minSelections?: Maybe<Scalars['Int']['output']>;
@@ -896,7 +902,10 @@ export interface GeinsCpqOptionGroupTypeType {
   optionGroups?: Maybe<Array<Maybe<GeinsCpqOptionGroupTypeType>>>;
   /** The options in this group */
   options?: Maybe<Array<Maybe<GeinsCpqOptionTypeType>>>;
-  /** 'true' when the shopper may set an option's quantity in this group */
+  /**
+   * 'true' when the shopper may set an option's quantity in this group
+   * @deprecated Use quantityEditable on each option.
+   */
   quantityEditable: Scalars['Boolean']['output'];
   /** Orders this group against every other member of the same parent, its sibling groups and, where the parent is a section, that section's variables and nested sections. Sort those on sortIndex, nulls last, and render them in that order. Null on every member means no order was reported, so keep the order the lists arrive in. */
   sortIndex?: Maybe<Scalars['Int']['output']>;
@@ -936,6 +945,8 @@ export interface GeinsCpqOptionTypeType {
   product?: Maybe<GeinsProductTypeType>;
   /** How many of this option are selected */
   quantity: Scalars['Decimal']['output'];
+  /** 'true' when the shopper may change this option's quantity, between minQuantity and maxQuantity. 'false' when the quantity is fixed or the ERP calculates it. It does not depend on whether the option is selected. */
+  quantityEditable: Scalars['Boolean']['output'];
   /** 'true' when the option's selection is fixed and a change to it is refused. A lock the caller set does not make an option read-only: the caller can still change or unlock it. Always 'false' under Monitor. */
   readOnly: Scalars['Boolean']['output'];
   /** 'true' when the option is currently selected */
@@ -6459,9 +6470,6 @@ export type GeinsCpqConfigurationType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             optionGroups?: Array<{
               id?: string | null,
@@ -6471,9 +6479,6 @@ export type GeinsCpqConfigurationType = {
               available: boolean,
               minSelections?: number | null,
               maxSelections?: number | null,
-              minQuantity?: number | null,
-              maxQuantity?: number | null,
-              quantityEditable: boolean,
               sortIndex?: number | null,
               optionGroups?: Array<{
                 id?: string | null,
@@ -6483,9 +6488,6 @@ export type GeinsCpqConfigurationType = {
                 available: boolean,
                 minSelections?: number | null,
                 maxSelections?: number | null,
-                minQuantity?: number | null,
-                maxQuantity?: number | null,
-                quantityEditable: boolean,
                 sortIndex?: number | null,
                 options?: Array<{
                   id?: string | null,
@@ -6501,6 +6503,7 @@ export type GeinsCpqConfigurationType = {
                   defaultQuantity: number,
                   minQuantity?: number | null,
                   maxQuantity?: number | null,
+                  quantityEditable: boolean,
                   discountPercent?: number | null,
                   unitPrice?: {
                     __typename: 'PriceType',
@@ -6563,6 +6566,7 @@ export type GeinsCpqConfigurationType = {
                 defaultQuantity: number,
                 minQuantity?: number | null,
                 maxQuantity?: number | null,
+                quantityEditable: boolean,
                 discountPercent?: number | null,
                 unitPrice?: {
                   __typename: 'PriceType',
@@ -6625,6 +6629,7 @@ export type GeinsCpqConfigurationType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -6709,9 +6714,6 @@ export type GeinsCpqConfigurationType = {
           available: boolean,
           minSelections?: number | null,
           maxSelections?: number | null,
-          minQuantity?: number | null,
-          maxQuantity?: number | null,
-          quantityEditable: boolean,
           sortIndex?: number | null,
           optionGroups?: Array<{
             id?: string | null,
@@ -6721,9 +6723,6 @@ export type GeinsCpqConfigurationType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             optionGroups?: Array<{
               id?: string | null,
@@ -6733,9 +6732,6 @@ export type GeinsCpqConfigurationType = {
               available: boolean,
               minSelections?: number | null,
               maxSelections?: number | null,
-              minQuantity?: number | null,
-              maxQuantity?: number | null,
-              quantityEditable: boolean,
               sortIndex?: number | null,
               options?: Array<{
                 id?: string | null,
@@ -6751,6 +6747,7 @@ export type GeinsCpqConfigurationType = {
                 defaultQuantity: number,
                 minQuantity?: number | null,
                 maxQuantity?: number | null,
+                quantityEditable: boolean,
                 discountPercent?: number | null,
                 unitPrice?: {
                   __typename: 'PriceType',
@@ -6813,6 +6810,7 @@ export type GeinsCpqConfigurationType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -6875,6 +6873,7 @@ export type GeinsCpqConfigurationType = {
             defaultQuantity: number,
             minQuantity?: number | null,
             maxQuantity?: number | null,
+            quantityEditable: boolean,
             discountPercent?: number | null,
             unitPrice?: {
               __typename: 'PriceType',
@@ -6959,9 +6958,6 @@ export type GeinsCpqConfigurationType = {
         available: boolean,
         minSelections?: number | null,
         maxSelections?: number | null,
-        minQuantity?: number | null,
-        maxQuantity?: number | null,
-        quantityEditable: boolean,
         sortIndex?: number | null,
         optionGroups?: Array<{
           id?: string | null,
@@ -6971,9 +6967,6 @@ export type GeinsCpqConfigurationType = {
           available: boolean,
           minSelections?: number | null,
           maxSelections?: number | null,
-          minQuantity?: number | null,
-          maxQuantity?: number | null,
-          quantityEditable: boolean,
           sortIndex?: number | null,
           optionGroups?: Array<{
             id?: string | null,
@@ -6983,9 +6976,6 @@ export type GeinsCpqConfigurationType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             options?: Array<{
               id?: string | null,
@@ -7001,6 +6991,7 @@ export type GeinsCpqConfigurationType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -7063,6 +7054,7 @@ export type GeinsCpqConfigurationType = {
             defaultQuantity: number,
             minQuantity?: number | null,
             maxQuantity?: number | null,
+            quantityEditable: boolean,
             discountPercent?: number | null,
             unitPrice?: {
               __typename: 'PriceType',
@@ -7125,6 +7117,7 @@ export type GeinsCpqConfigurationType = {
           defaultQuantity: number,
           minQuantity?: number | null,
           maxQuantity?: number | null,
+          quantityEditable: boolean,
           discountPercent?: number | null,
           unitPrice?: {
             __typename: 'PriceType',
@@ -7209,9 +7202,6 @@ export type GeinsCpqConfigurationType = {
       available: boolean,
       minSelections?: number | null,
       maxSelections?: number | null,
-      minQuantity?: number | null,
-      maxQuantity?: number | null,
-      quantityEditable: boolean,
       sortIndex?: number | null,
       optionGroups?: Array<{
         id?: string | null,
@@ -7221,9 +7211,6 @@ export type GeinsCpqConfigurationType = {
         available: boolean,
         minSelections?: number | null,
         maxSelections?: number | null,
-        minQuantity?: number | null,
-        maxQuantity?: number | null,
-        quantityEditable: boolean,
         sortIndex?: number | null,
         optionGroups?: Array<{
           id?: string | null,
@@ -7233,9 +7220,6 @@ export type GeinsCpqConfigurationType = {
           available: boolean,
           minSelections?: number | null,
           maxSelections?: number | null,
-          minQuantity?: number | null,
-          maxQuantity?: number | null,
-          quantityEditable: boolean,
           sortIndex?: number | null,
           options?: Array<{
             id?: string | null,
@@ -7251,6 +7235,7 @@ export type GeinsCpqConfigurationType = {
             defaultQuantity: number,
             minQuantity?: number | null,
             maxQuantity?: number | null,
+            quantityEditable: boolean,
             discountPercent?: number | null,
             unitPrice?: {
               __typename: 'PriceType',
@@ -7313,6 +7298,7 @@ export type GeinsCpqConfigurationType = {
           defaultQuantity: number,
           minQuantity?: number | null,
           maxQuantity?: number | null,
+          quantityEditable: boolean,
           discountPercent?: number | null,
           unitPrice?: {
             __typename: 'PriceType',
@@ -7375,6 +7361,7 @@ export type GeinsCpqConfigurationType = {
         defaultQuantity: number,
         minQuantity?: number | null,
         maxQuantity?: number | null,
+        quantityEditable: boolean,
         discountPercent?: number | null,
         unitPrice?: {
           __typename: 'PriceType',
@@ -7472,9 +7459,6 @@ export type GeinsCpqSectionFieldsType = {
     available: boolean,
     minSelections?: number | null,
     maxSelections?: number | null,
-    minQuantity?: number | null,
-    maxQuantity?: number | null,
-    quantityEditable: boolean,
     sortIndex?: number | null,
     optionGroups?: Array<{
       id?: string | null,
@@ -7484,9 +7468,6 @@ export type GeinsCpqSectionFieldsType = {
       available: boolean,
       minSelections?: number | null,
       maxSelections?: number | null,
-      minQuantity?: number | null,
-      maxQuantity?: number | null,
-      quantityEditable: boolean,
       sortIndex?: number | null,
       optionGroups?: Array<{
         id?: string | null,
@@ -7496,9 +7477,6 @@ export type GeinsCpqSectionFieldsType = {
         available: boolean,
         minSelections?: number | null,
         maxSelections?: number | null,
-        minQuantity?: number | null,
-        maxQuantity?: number | null,
-        quantityEditable: boolean,
         sortIndex?: number | null,
         options?: Array<{
           id?: string | null,
@@ -7514,6 +7492,7 @@ export type GeinsCpqSectionFieldsType = {
           defaultQuantity: number,
           minQuantity?: number | null,
           maxQuantity?: number | null,
+          quantityEditable: boolean,
           discountPercent?: number | null,
           unitPrice?: {
             __typename: 'PriceType',
@@ -7576,6 +7555,7 @@ export type GeinsCpqSectionFieldsType = {
         defaultQuantity: number,
         minQuantity?: number | null,
         maxQuantity?: number | null,
+        quantityEditable: boolean,
         discountPercent?: number | null,
         unitPrice?: {
           __typename: 'PriceType',
@@ -7638,6 +7618,7 @@ export type GeinsCpqSectionFieldsType = {
       defaultQuantity: number,
       minQuantity?: number | null,
       maxQuantity?: number | null,
+      quantityEditable: boolean,
       discountPercent?: number | null,
       unitPrice?: {
         __typename: 'PriceType',
@@ -7724,9 +7705,6 @@ export type GeinsCpqGroupTreeType = {
   available: boolean,
   minSelections?: number | null,
   maxSelections?: number | null,
-  minQuantity?: number | null,
-  maxQuantity?: number | null,
-  quantityEditable: boolean,
   sortIndex?: number | null,
   optionGroups?: Array<{
     id?: string | null,
@@ -7736,9 +7714,6 @@ export type GeinsCpqGroupTreeType = {
     available: boolean,
     minSelections?: number | null,
     maxSelections?: number | null,
-    minQuantity?: number | null,
-    maxQuantity?: number | null,
-    quantityEditable: boolean,
     sortIndex?: number | null,
     optionGroups?: Array<{
       id?: string | null,
@@ -7748,9 +7723,6 @@ export type GeinsCpqGroupTreeType = {
       available: boolean,
       minSelections?: number | null,
       maxSelections?: number | null,
-      minQuantity?: number | null,
-      maxQuantity?: number | null,
-      quantityEditable: boolean,
       sortIndex?: number | null,
       options?: Array<{
         id?: string | null,
@@ -7766,6 +7738,7 @@ export type GeinsCpqGroupTreeType = {
         defaultQuantity: number,
         minQuantity?: number | null,
         maxQuantity?: number | null,
+        quantityEditable: boolean,
         discountPercent?: number | null,
         unitPrice?: {
           __typename: 'PriceType',
@@ -7828,6 +7801,7 @@ export type GeinsCpqGroupTreeType = {
       defaultQuantity: number,
       minQuantity?: number | null,
       maxQuantity?: number | null,
+      quantityEditable: boolean,
       discountPercent?: number | null,
       unitPrice?: {
         __typename: 'PriceType',
@@ -7890,6 +7864,7 @@ export type GeinsCpqGroupTreeType = {
     defaultQuantity: number,
     minQuantity?: number | null,
     maxQuantity?: number | null,
+    quantityEditable: boolean,
     discountPercent?: number | null,
     unitPrice?: {
       __typename: 'PriceType',
@@ -7947,9 +7922,6 @@ export type GeinsCpqGroupFieldsType = {
   available: boolean,
   minSelections?: number | null,
   maxSelections?: number | null,
-  minQuantity?: number | null,
-  maxQuantity?: number | null,
-  quantityEditable: boolean,
   sortIndex?: number | null,
   options?: Array<{
     id?: string | null,
@@ -7965,6 +7937,7 @@ export type GeinsCpqGroupFieldsType = {
     defaultQuantity: number,
     minQuantity?: number | null,
     maxQuantity?: number | null,
+    quantityEditable: boolean,
     discountPercent?: number | null,
     unitPrice?: {
       __typename: 'PriceType',
@@ -8028,6 +8001,7 @@ export type GeinsCpqOptionType = {
   defaultQuantity: number,
   minQuantity?: number | null,
   maxQuantity?: number | null,
+  quantityEditable: boolean,
   discountPercent?: number | null,
   unitPrice?: {
     __typename: 'PriceType',
@@ -21331,9 +21305,6 @@ export type GeinsApplyConfigurationChangesType = {
               available: boolean,
               minSelections?: number | null,
               maxSelections?: number | null,
-              minQuantity?: number | null,
-              maxQuantity?: number | null,
-              quantityEditable: boolean,
               sortIndex?: number | null,
               optionGroups?: Array<{
                 id?: string | null,
@@ -21343,9 +21314,6 @@ export type GeinsApplyConfigurationChangesType = {
                 available: boolean,
                 minSelections?: number | null,
                 maxSelections?: number | null,
-                minQuantity?: number | null,
-                maxQuantity?: number | null,
-                quantityEditable: boolean,
                 sortIndex?: number | null,
                 optionGroups?: Array<{
                   id?: string | null,
@@ -21355,9 +21323,6 @@ export type GeinsApplyConfigurationChangesType = {
                   available: boolean,
                   minSelections?: number | null,
                   maxSelections?: number | null,
-                  minQuantity?: number | null,
-                  maxQuantity?: number | null,
-                  quantityEditable: boolean,
                   sortIndex?: number | null,
                   options?: Array<{
                     id?: string | null,
@@ -21373,6 +21338,7 @@ export type GeinsApplyConfigurationChangesType = {
                     defaultQuantity: number,
                     minQuantity?: number | null,
                     maxQuantity?: number | null,
+                    quantityEditable: boolean,
                     discountPercent?: number | null,
                     unitPrice?: {
                       __typename: 'PriceType',
@@ -21435,6 +21401,7 @@ export type GeinsApplyConfigurationChangesType = {
                   defaultQuantity: number,
                   minQuantity?: number | null,
                   maxQuantity?: number | null,
+                  quantityEditable: boolean,
                   discountPercent?: number | null,
                   unitPrice?: {
                     __typename: 'PriceType',
@@ -21497,6 +21464,7 @@ export type GeinsApplyConfigurationChangesType = {
                 defaultQuantity: number,
                 minQuantity?: number | null,
                 maxQuantity?: number | null,
+                quantityEditable: boolean,
                 discountPercent?: number | null,
                 unitPrice?: {
                   __typename: 'PriceType',
@@ -21581,9 +21549,6 @@ export type GeinsApplyConfigurationChangesType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             optionGroups?: Array<{
               id?: string | null,
@@ -21593,9 +21558,6 @@ export type GeinsApplyConfigurationChangesType = {
               available: boolean,
               minSelections?: number | null,
               maxSelections?: number | null,
-              minQuantity?: number | null,
-              maxQuantity?: number | null,
-              quantityEditable: boolean,
               sortIndex?: number | null,
               optionGroups?: Array<{
                 id?: string | null,
@@ -21605,9 +21567,6 @@ export type GeinsApplyConfigurationChangesType = {
                 available: boolean,
                 minSelections?: number | null,
                 maxSelections?: number | null,
-                minQuantity?: number | null,
-                maxQuantity?: number | null,
-                quantityEditable: boolean,
                 sortIndex?: number | null,
                 options?: Array<{
                   id?: string | null,
@@ -21623,6 +21582,7 @@ export type GeinsApplyConfigurationChangesType = {
                   defaultQuantity: number,
                   minQuantity?: number | null,
                   maxQuantity?: number | null,
+                  quantityEditable: boolean,
                   discountPercent?: number | null,
                   unitPrice?: {
                     __typename: 'PriceType',
@@ -21685,6 +21645,7 @@ export type GeinsApplyConfigurationChangesType = {
                 defaultQuantity: number,
                 minQuantity?: number | null,
                 maxQuantity?: number | null,
+                quantityEditable: boolean,
                 discountPercent?: number | null,
                 unitPrice?: {
                   __typename: 'PriceType',
@@ -21747,6 +21708,7 @@ export type GeinsApplyConfigurationChangesType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -21831,9 +21793,6 @@ export type GeinsApplyConfigurationChangesType = {
           available: boolean,
           minSelections?: number | null,
           maxSelections?: number | null,
-          minQuantity?: number | null,
-          maxQuantity?: number | null,
-          quantityEditable: boolean,
           sortIndex?: number | null,
           optionGroups?: Array<{
             id?: string | null,
@@ -21843,9 +21802,6 @@ export type GeinsApplyConfigurationChangesType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             optionGroups?: Array<{
               id?: string | null,
@@ -21855,9 +21811,6 @@ export type GeinsApplyConfigurationChangesType = {
               available: boolean,
               minSelections?: number | null,
               maxSelections?: number | null,
-              minQuantity?: number | null,
-              maxQuantity?: number | null,
-              quantityEditable: boolean,
               sortIndex?: number | null,
               options?: Array<{
                 id?: string | null,
@@ -21873,6 +21826,7 @@ export type GeinsApplyConfigurationChangesType = {
                 defaultQuantity: number,
                 minQuantity?: number | null,
                 maxQuantity?: number | null,
+                quantityEditable: boolean,
                 discountPercent?: number | null,
                 unitPrice?: {
                   __typename: 'PriceType',
@@ -21935,6 +21889,7 @@ export type GeinsApplyConfigurationChangesType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -21997,6 +21952,7 @@ export type GeinsApplyConfigurationChangesType = {
             defaultQuantity: number,
             minQuantity?: number | null,
             maxQuantity?: number | null,
+            quantityEditable: boolean,
             discountPercent?: number | null,
             unitPrice?: {
               __typename: 'PriceType',
@@ -22081,9 +22037,6 @@ export type GeinsApplyConfigurationChangesType = {
         available: boolean,
         minSelections?: number | null,
         maxSelections?: number | null,
-        minQuantity?: number | null,
-        maxQuantity?: number | null,
-        quantityEditable: boolean,
         sortIndex?: number | null,
         optionGroups?: Array<{
           id?: string | null,
@@ -22093,9 +22046,6 @@ export type GeinsApplyConfigurationChangesType = {
           available: boolean,
           minSelections?: number | null,
           maxSelections?: number | null,
-          minQuantity?: number | null,
-          maxQuantity?: number | null,
-          quantityEditable: boolean,
           sortIndex?: number | null,
           optionGroups?: Array<{
             id?: string | null,
@@ -22105,9 +22055,6 @@ export type GeinsApplyConfigurationChangesType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             options?: Array<{
               id?: string | null,
@@ -22123,6 +22070,7 @@ export type GeinsApplyConfigurationChangesType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -22185,6 +22133,7 @@ export type GeinsApplyConfigurationChangesType = {
             defaultQuantity: number,
             minQuantity?: number | null,
             maxQuantity?: number | null,
+            quantityEditable: boolean,
             discountPercent?: number | null,
             unitPrice?: {
               __typename: 'PriceType',
@@ -22247,6 +22196,7 @@ export type GeinsApplyConfigurationChangesType = {
           defaultQuantity: number,
           minQuantity?: number | null,
           maxQuantity?: number | null,
+          quantityEditable: boolean,
           discountPercent?: number | null,
           unitPrice?: {
             __typename: 'PriceType',
@@ -22458,9 +22408,6 @@ export type GeinsCreateConfigurationType = {
               available: boolean,
               minSelections?: number | null,
               maxSelections?: number | null,
-              minQuantity?: number | null,
-              maxQuantity?: number | null,
-              quantityEditable: boolean,
               sortIndex?: number | null,
               optionGroups?: Array<{
                 id?: string | null,
@@ -22470,9 +22417,6 @@ export type GeinsCreateConfigurationType = {
                 available: boolean,
                 minSelections?: number | null,
                 maxSelections?: number | null,
-                minQuantity?: number | null,
-                maxQuantity?: number | null,
-                quantityEditable: boolean,
                 sortIndex?: number | null,
                 optionGroups?: Array<{
                   id?: string | null,
@@ -22482,9 +22426,6 @@ export type GeinsCreateConfigurationType = {
                   available: boolean,
                   minSelections?: number | null,
                   maxSelections?: number | null,
-                  minQuantity?: number | null,
-                  maxQuantity?: number | null,
-                  quantityEditable: boolean,
                   sortIndex?: number | null,
                   options?: Array<{
                     id?: string | null,
@@ -22500,6 +22441,7 @@ export type GeinsCreateConfigurationType = {
                     defaultQuantity: number,
                     minQuantity?: number | null,
                     maxQuantity?: number | null,
+                    quantityEditable: boolean,
                     discountPercent?: number | null,
                     unitPrice?: {
                       __typename: 'PriceType',
@@ -22562,6 +22504,7 @@ export type GeinsCreateConfigurationType = {
                   defaultQuantity: number,
                   minQuantity?: number | null,
                   maxQuantity?: number | null,
+                  quantityEditable: boolean,
                   discountPercent?: number | null,
                   unitPrice?: {
                     __typename: 'PriceType',
@@ -22624,6 +22567,7 @@ export type GeinsCreateConfigurationType = {
                 defaultQuantity: number,
                 minQuantity?: number | null,
                 maxQuantity?: number | null,
+                quantityEditable: boolean,
                 discountPercent?: number | null,
                 unitPrice?: {
                   __typename: 'PriceType',
@@ -22708,9 +22652,6 @@ export type GeinsCreateConfigurationType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             optionGroups?: Array<{
               id?: string | null,
@@ -22720,9 +22661,6 @@ export type GeinsCreateConfigurationType = {
               available: boolean,
               minSelections?: number | null,
               maxSelections?: number | null,
-              minQuantity?: number | null,
-              maxQuantity?: number | null,
-              quantityEditable: boolean,
               sortIndex?: number | null,
               optionGroups?: Array<{
                 id?: string | null,
@@ -22732,9 +22670,6 @@ export type GeinsCreateConfigurationType = {
                 available: boolean,
                 minSelections?: number | null,
                 maxSelections?: number | null,
-                minQuantity?: number | null,
-                maxQuantity?: number | null,
-                quantityEditable: boolean,
                 sortIndex?: number | null,
                 options?: Array<{
                   id?: string | null,
@@ -22750,6 +22685,7 @@ export type GeinsCreateConfigurationType = {
                   defaultQuantity: number,
                   minQuantity?: number | null,
                   maxQuantity?: number | null,
+                  quantityEditable: boolean,
                   discountPercent?: number | null,
                   unitPrice?: {
                     __typename: 'PriceType',
@@ -22812,6 +22748,7 @@ export type GeinsCreateConfigurationType = {
                 defaultQuantity: number,
                 minQuantity?: number | null,
                 maxQuantity?: number | null,
+                quantityEditable: boolean,
                 discountPercent?: number | null,
                 unitPrice?: {
                   __typename: 'PriceType',
@@ -22874,6 +22811,7 @@ export type GeinsCreateConfigurationType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -22958,9 +22896,6 @@ export type GeinsCreateConfigurationType = {
           available: boolean,
           minSelections?: number | null,
           maxSelections?: number | null,
-          minQuantity?: number | null,
-          maxQuantity?: number | null,
-          quantityEditable: boolean,
           sortIndex?: number | null,
           optionGroups?: Array<{
             id?: string | null,
@@ -22970,9 +22905,6 @@ export type GeinsCreateConfigurationType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             optionGroups?: Array<{
               id?: string | null,
@@ -22982,9 +22914,6 @@ export type GeinsCreateConfigurationType = {
               available: boolean,
               minSelections?: number | null,
               maxSelections?: number | null,
-              minQuantity?: number | null,
-              maxQuantity?: number | null,
-              quantityEditable: boolean,
               sortIndex?: number | null,
               options?: Array<{
                 id?: string | null,
@@ -23000,6 +22929,7 @@ export type GeinsCreateConfigurationType = {
                 defaultQuantity: number,
                 minQuantity?: number | null,
                 maxQuantity?: number | null,
+                quantityEditable: boolean,
                 discountPercent?: number | null,
                 unitPrice?: {
                   __typename: 'PriceType',
@@ -23062,6 +22992,7 @@ export type GeinsCreateConfigurationType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -23124,6 +23055,7 @@ export type GeinsCreateConfigurationType = {
             defaultQuantity: number,
             minQuantity?: number | null,
             maxQuantity?: number | null,
+            quantityEditable: boolean,
             discountPercent?: number | null,
             unitPrice?: {
               __typename: 'PriceType',
@@ -23208,9 +23140,6 @@ export type GeinsCreateConfigurationType = {
         available: boolean,
         minSelections?: number | null,
         maxSelections?: number | null,
-        minQuantity?: number | null,
-        maxQuantity?: number | null,
-        quantityEditable: boolean,
         sortIndex?: number | null,
         optionGroups?: Array<{
           id?: string | null,
@@ -23220,9 +23149,6 @@ export type GeinsCreateConfigurationType = {
           available: boolean,
           minSelections?: number | null,
           maxSelections?: number | null,
-          minQuantity?: number | null,
-          maxQuantity?: number | null,
-          quantityEditable: boolean,
           sortIndex?: number | null,
           optionGroups?: Array<{
             id?: string | null,
@@ -23232,9 +23158,6 @@ export type GeinsCreateConfigurationType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             options?: Array<{
               id?: string | null,
@@ -23250,6 +23173,7 @@ export type GeinsCreateConfigurationType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -23312,6 +23236,7 @@ export type GeinsCreateConfigurationType = {
             defaultQuantity: number,
             minQuantity?: number | null,
             maxQuantity?: number | null,
+            quantityEditable: boolean,
             discountPercent?: number | null,
             unitPrice?: {
               __typename: 'PriceType',
@@ -23374,6 +23299,7 @@ export type GeinsCreateConfigurationType = {
           defaultQuantity: number,
           minQuantity?: number | null,
           maxQuantity?: number | null,
+          quantityEditable: boolean,
           discountPercent?: number | null,
           unitPrice?: {
             __typename: 'PriceType',
@@ -25236,9 +25162,6 @@ export type GeinsGetConfigurationType = {
               available: boolean,
               minSelections?: number | null,
               maxSelections?: number | null,
-              minQuantity?: number | null,
-              maxQuantity?: number | null,
-              quantityEditable: boolean,
               sortIndex?: number | null,
               optionGroups?: Array<{
                 id?: string | null,
@@ -25248,9 +25171,6 @@ export type GeinsGetConfigurationType = {
                 available: boolean,
                 minSelections?: number | null,
                 maxSelections?: number | null,
-                minQuantity?: number | null,
-                maxQuantity?: number | null,
-                quantityEditable: boolean,
                 sortIndex?: number | null,
                 optionGroups?: Array<{
                   id?: string | null,
@@ -25260,9 +25180,6 @@ export type GeinsGetConfigurationType = {
                   available: boolean,
                   minSelections?: number | null,
                   maxSelections?: number | null,
-                  minQuantity?: number | null,
-                  maxQuantity?: number | null,
-                  quantityEditable: boolean,
                   sortIndex?: number | null,
                   options?: Array<{
                     id?: string | null,
@@ -25278,6 +25195,7 @@ export type GeinsGetConfigurationType = {
                     defaultQuantity: number,
                     minQuantity?: number | null,
                     maxQuantity?: number | null,
+                    quantityEditable: boolean,
                     discountPercent?: number | null,
                     unitPrice?: {
                       __typename: 'PriceType',
@@ -25340,6 +25258,7 @@ export type GeinsGetConfigurationType = {
                   defaultQuantity: number,
                   minQuantity?: number | null,
                   maxQuantity?: number | null,
+                  quantityEditable: boolean,
                   discountPercent?: number | null,
                   unitPrice?: {
                     __typename: 'PriceType',
@@ -25402,6 +25321,7 @@ export type GeinsGetConfigurationType = {
                 defaultQuantity: number,
                 minQuantity?: number | null,
                 maxQuantity?: number | null,
+                quantityEditable: boolean,
                 discountPercent?: number | null,
                 unitPrice?: {
                   __typename: 'PriceType',
@@ -25486,9 +25406,6 @@ export type GeinsGetConfigurationType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             optionGroups?: Array<{
               id?: string | null,
@@ -25498,9 +25415,6 @@ export type GeinsGetConfigurationType = {
               available: boolean,
               minSelections?: number | null,
               maxSelections?: number | null,
-              minQuantity?: number | null,
-              maxQuantity?: number | null,
-              quantityEditable: boolean,
               sortIndex?: number | null,
               optionGroups?: Array<{
                 id?: string | null,
@@ -25510,9 +25424,6 @@ export type GeinsGetConfigurationType = {
                 available: boolean,
                 minSelections?: number | null,
                 maxSelections?: number | null,
-                minQuantity?: number | null,
-                maxQuantity?: number | null,
-                quantityEditable: boolean,
                 sortIndex?: number | null,
                 options?: Array<{
                   id?: string | null,
@@ -25528,6 +25439,7 @@ export type GeinsGetConfigurationType = {
                   defaultQuantity: number,
                   minQuantity?: number | null,
                   maxQuantity?: number | null,
+                  quantityEditable: boolean,
                   discountPercent?: number | null,
                   unitPrice?: {
                     __typename: 'PriceType',
@@ -25590,6 +25502,7 @@ export type GeinsGetConfigurationType = {
                 defaultQuantity: number,
                 minQuantity?: number | null,
                 maxQuantity?: number | null,
+                quantityEditable: boolean,
                 discountPercent?: number | null,
                 unitPrice?: {
                   __typename: 'PriceType',
@@ -25652,6 +25565,7 @@ export type GeinsGetConfigurationType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -25736,9 +25650,6 @@ export type GeinsGetConfigurationType = {
           available: boolean,
           minSelections?: number | null,
           maxSelections?: number | null,
-          minQuantity?: number | null,
-          maxQuantity?: number | null,
-          quantityEditable: boolean,
           sortIndex?: number | null,
           optionGroups?: Array<{
             id?: string | null,
@@ -25748,9 +25659,6 @@ export type GeinsGetConfigurationType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             optionGroups?: Array<{
               id?: string | null,
@@ -25760,9 +25668,6 @@ export type GeinsGetConfigurationType = {
               available: boolean,
               minSelections?: number | null,
               maxSelections?: number | null,
-              minQuantity?: number | null,
-              maxQuantity?: number | null,
-              quantityEditable: boolean,
               sortIndex?: number | null,
               options?: Array<{
                 id?: string | null,
@@ -25778,6 +25683,7 @@ export type GeinsGetConfigurationType = {
                 defaultQuantity: number,
                 minQuantity?: number | null,
                 maxQuantity?: number | null,
+                quantityEditable: boolean,
                 discountPercent?: number | null,
                 unitPrice?: {
                   __typename: 'PriceType',
@@ -25840,6 +25746,7 @@ export type GeinsGetConfigurationType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -25902,6 +25809,7 @@ export type GeinsGetConfigurationType = {
             defaultQuantity: number,
             minQuantity?: number | null,
             maxQuantity?: number | null,
+            quantityEditable: boolean,
             discountPercent?: number | null,
             unitPrice?: {
               __typename: 'PriceType',
@@ -25986,9 +25894,6 @@ export type GeinsGetConfigurationType = {
         available: boolean,
         minSelections?: number | null,
         maxSelections?: number | null,
-        minQuantity?: number | null,
-        maxQuantity?: number | null,
-        quantityEditable: boolean,
         sortIndex?: number | null,
         optionGroups?: Array<{
           id?: string | null,
@@ -25998,9 +25903,6 @@ export type GeinsGetConfigurationType = {
           available: boolean,
           minSelections?: number | null,
           maxSelections?: number | null,
-          minQuantity?: number | null,
-          maxQuantity?: number | null,
-          quantityEditable: boolean,
           sortIndex?: number | null,
           optionGroups?: Array<{
             id?: string | null,
@@ -26010,9 +25912,6 @@ export type GeinsGetConfigurationType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             options?: Array<{
               id?: string | null,
@@ -26028,6 +25927,7 @@ export type GeinsGetConfigurationType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -26090,6 +25990,7 @@ export type GeinsGetConfigurationType = {
             defaultQuantity: number,
             minQuantity?: number | null,
             maxQuantity?: number | null,
+            quantityEditable: boolean,
             discountPercent?: number | null,
             unitPrice?: {
               __typename: 'PriceType',
@@ -26152,6 +26053,7 @@ export type GeinsGetConfigurationType = {
           defaultQuantity: number,
           minQuantity?: number | null,
           maxQuantity?: number | null,
+          quantityEditable: boolean,
           discountPercent?: number | null,
           unitPrice?: {
             __typename: 'PriceType',
@@ -26327,9 +26229,6 @@ export type GeinsReopenCartItemConfigurationType = {
               available: boolean,
               minSelections?: number | null,
               maxSelections?: number | null,
-              minQuantity?: number | null,
-              maxQuantity?: number | null,
-              quantityEditable: boolean,
               sortIndex?: number | null,
               optionGroups?: Array<{
                 id?: string | null,
@@ -26339,9 +26238,6 @@ export type GeinsReopenCartItemConfigurationType = {
                 available: boolean,
                 minSelections?: number | null,
                 maxSelections?: number | null,
-                minQuantity?: number | null,
-                maxQuantity?: number | null,
-                quantityEditable: boolean,
                 sortIndex?: number | null,
                 optionGroups?: Array<{
                   id?: string | null,
@@ -26351,9 +26247,6 @@ export type GeinsReopenCartItemConfigurationType = {
                   available: boolean,
                   minSelections?: number | null,
                   maxSelections?: number | null,
-                  minQuantity?: number | null,
-                  maxQuantity?: number | null,
-                  quantityEditable: boolean,
                   sortIndex?: number | null,
                   options?: Array<{
                     id?: string | null,
@@ -26369,6 +26262,7 @@ export type GeinsReopenCartItemConfigurationType = {
                     defaultQuantity: number,
                     minQuantity?: number | null,
                     maxQuantity?: number | null,
+                    quantityEditable: boolean,
                     discountPercent?: number | null,
                     unitPrice?: {
                       __typename: 'PriceType',
@@ -26431,6 +26325,7 @@ export type GeinsReopenCartItemConfigurationType = {
                   defaultQuantity: number,
                   minQuantity?: number | null,
                   maxQuantity?: number | null,
+                  quantityEditable: boolean,
                   discountPercent?: number | null,
                   unitPrice?: {
                     __typename: 'PriceType',
@@ -26493,6 +26388,7 @@ export type GeinsReopenCartItemConfigurationType = {
                 defaultQuantity: number,
                 minQuantity?: number | null,
                 maxQuantity?: number | null,
+                quantityEditable: boolean,
                 discountPercent?: number | null,
                 unitPrice?: {
                   __typename: 'PriceType',
@@ -26577,9 +26473,6 @@ export type GeinsReopenCartItemConfigurationType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             optionGroups?: Array<{
               id?: string | null,
@@ -26589,9 +26482,6 @@ export type GeinsReopenCartItemConfigurationType = {
               available: boolean,
               minSelections?: number | null,
               maxSelections?: number | null,
-              minQuantity?: number | null,
-              maxQuantity?: number | null,
-              quantityEditable: boolean,
               sortIndex?: number | null,
               optionGroups?: Array<{
                 id?: string | null,
@@ -26601,9 +26491,6 @@ export type GeinsReopenCartItemConfigurationType = {
                 available: boolean,
                 minSelections?: number | null,
                 maxSelections?: number | null,
-                minQuantity?: number | null,
-                maxQuantity?: number | null,
-                quantityEditable: boolean,
                 sortIndex?: number | null,
                 options?: Array<{
                   id?: string | null,
@@ -26619,6 +26506,7 @@ export type GeinsReopenCartItemConfigurationType = {
                   defaultQuantity: number,
                   minQuantity?: number | null,
                   maxQuantity?: number | null,
+                  quantityEditable: boolean,
                   discountPercent?: number | null,
                   unitPrice?: {
                     __typename: 'PriceType',
@@ -26681,6 +26569,7 @@ export type GeinsReopenCartItemConfigurationType = {
                 defaultQuantity: number,
                 minQuantity?: number | null,
                 maxQuantity?: number | null,
+                quantityEditable: boolean,
                 discountPercent?: number | null,
                 unitPrice?: {
                   __typename: 'PriceType',
@@ -26743,6 +26632,7 @@ export type GeinsReopenCartItemConfigurationType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -26827,9 +26717,6 @@ export type GeinsReopenCartItemConfigurationType = {
           available: boolean,
           minSelections?: number | null,
           maxSelections?: number | null,
-          minQuantity?: number | null,
-          maxQuantity?: number | null,
-          quantityEditable: boolean,
           sortIndex?: number | null,
           optionGroups?: Array<{
             id?: string | null,
@@ -26839,9 +26726,6 @@ export type GeinsReopenCartItemConfigurationType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             optionGroups?: Array<{
               id?: string | null,
@@ -26851,9 +26735,6 @@ export type GeinsReopenCartItemConfigurationType = {
               available: boolean,
               minSelections?: number | null,
               maxSelections?: number | null,
-              minQuantity?: number | null,
-              maxQuantity?: number | null,
-              quantityEditable: boolean,
               sortIndex?: number | null,
               options?: Array<{
                 id?: string | null,
@@ -26869,6 +26750,7 @@ export type GeinsReopenCartItemConfigurationType = {
                 defaultQuantity: number,
                 minQuantity?: number | null,
                 maxQuantity?: number | null,
+                quantityEditable: boolean,
                 discountPercent?: number | null,
                 unitPrice?: {
                   __typename: 'PriceType',
@@ -26931,6 +26813,7 @@ export type GeinsReopenCartItemConfigurationType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -26993,6 +26876,7 @@ export type GeinsReopenCartItemConfigurationType = {
             defaultQuantity: number,
             minQuantity?: number | null,
             maxQuantity?: number | null,
+            quantityEditable: boolean,
             discountPercent?: number | null,
             unitPrice?: {
               __typename: 'PriceType',
@@ -27077,9 +26961,6 @@ export type GeinsReopenCartItemConfigurationType = {
         available: boolean,
         minSelections?: number | null,
         maxSelections?: number | null,
-        minQuantity?: number | null,
-        maxQuantity?: number | null,
-        quantityEditable: boolean,
         sortIndex?: number | null,
         optionGroups?: Array<{
           id?: string | null,
@@ -27089,9 +26970,6 @@ export type GeinsReopenCartItemConfigurationType = {
           available: boolean,
           minSelections?: number | null,
           maxSelections?: number | null,
-          minQuantity?: number | null,
-          maxQuantity?: number | null,
-          quantityEditable: boolean,
           sortIndex?: number | null,
           optionGroups?: Array<{
             id?: string | null,
@@ -27101,9 +26979,6 @@ export type GeinsReopenCartItemConfigurationType = {
             available: boolean,
             minSelections?: number | null,
             maxSelections?: number | null,
-            minQuantity?: number | null,
-            maxQuantity?: number | null,
-            quantityEditable: boolean,
             sortIndex?: number | null,
             options?: Array<{
               id?: string | null,
@@ -27119,6 +26994,7 @@ export type GeinsReopenCartItemConfigurationType = {
               defaultQuantity: number,
               minQuantity?: number | null,
               maxQuantity?: number | null,
+              quantityEditable: boolean,
               discountPercent?: number | null,
               unitPrice?: {
                 __typename: 'PriceType',
@@ -27181,6 +27057,7 @@ export type GeinsReopenCartItemConfigurationType = {
             defaultQuantity: number,
             minQuantity?: number | null,
             maxQuantity?: number | null,
+            quantityEditable: boolean,
             discountPercent?: number | null,
             unitPrice?: {
               __typename: 'PriceType',
@@ -27243,6 +27120,7 @@ export type GeinsReopenCartItemConfigurationType = {
           defaultQuantity: number,
           minQuantity?: number | null,
           maxQuantity?: number | null,
+          quantityEditable: boolean,
           discountPercent?: number | null,
           unitPrice?: {
             __typename: 'PriceType',
@@ -29457,15 +29335,15 @@ export type GeinsGetOrderPublicType = {
  * @property {string} [code] - The provider's own code for the group
  * @property {string} [description] - The option group description, in the requested language
  * @property {string} [id] - The option group id
- * @property {Decimal} [maxQuantity] - The highest quantity an option in this group takes
+ * @property {Decimal} [maxQuantity] - The highest quantity an option in this group takes - DEPRECATED: Use minQuantity and maxQuantity on each option.
  * @property {number} [maxSelections] - How many options may be selected at once. One means the group is single-select.
  * @property {Array<(CpqMessageType|null|undefined)>} [messages] - Messages about this option group
- * @property {Decimal} [minQuantity] - The lowest quantity an option in this group takes
+ * @property {Decimal} [minQuantity] - The lowest quantity an option in this group takes - DEPRECATED: Use minQuantity and maxQuantity on each option.
  * @property {number} [minSelections] - How many options have to be selected
  * @property {string} [name] - The option group name, in the requested language
  * @property {Array<(CpqOptionGroupType|null|undefined)>} [optionGroups] - Option groups nested in this one
  * @property {Array<(CpqOptionType|null|undefined)>} [options] - The options in this group
- * @property {boolean} quantityEditable - 'true' when the shopper may set an option's quantity in this group
+ * @property {boolean} quantityEditable - 'true' when the shopper may set an option's quantity in this group - DEPRECATED: Use quantityEditable on each option.
  * @property {number} [sortIndex] - Orders this group against every other member of the same parent, its sibling groups and, where the parent is a section, that section's variables and nested sections. Sort those on sortIndex, nulls last, and render them in that order. Null on every member means no order was reported, so keep the order the lists arrive in.
  */
 
@@ -29489,6 +29367,7 @@ export type GeinsGetOrderPublicType = {
  * @property {string} [name] - The ERP's name for this option, in the requested language: the merchant's own label for the row inside this configuration where there is one, and the description of the part this option adds otherwise. An option is a row inside the ERP's configuration, so the ERP names it, and under Monitor, where a part description is mandatory, it is filled for every option whose part is in the register. That is a different lookup from 'product', which resolves the same article number against the Geins catalogue, so an option commonly carries a name with no product beside it. A storefront wanting its own name, images or copy overrides from 'product'; the two disagreeing is ordinary rather than a defect. Empty means the ERP filled neither, and null means a cpq that predates the rename and is still answering 'providerLabel', which is every build until cpq is deployed rather than merely merged.
  * @property {ProductType} [product] - The Geins product the article number names, resolved in this same call. Null when no active product in the market carries it, which is ordinary: an ERP part number is not always a sellable article. Its unitPrice is the catalogue price with campaigns, price lists and customer prices applied, which is not what a CPQ account charges for the option.
  * @property {Decimal} quantity - How many of this option are selected
+ * @property {boolean} quantityEditable - 'true' when the shopper may change this option's quantity, between minQuantity and maxQuantity. 'false' when the quantity is fixed or the ERP calculates it. It does not depend on whether the option is selected.
  * @property {boolean} readOnly - 'true' when the option's selection is fixed and a change to it is refused. A lock the caller set does not make an option read-only: the caller can still change or unlock it. Always 'false' under Monitor.
  * @property {boolean} selected - 'true' when the option is currently selected
  * @property {CpqSelectionSource} selectionSource - Why the option is selected or deselected the way it is
