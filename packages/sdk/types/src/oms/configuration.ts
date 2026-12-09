@@ -85,6 +85,8 @@ export type ConfigurationOptionType = {
   defaultQuantity: number | null;
   minQuantity: number | null;
   maxQuantity: number | null;
+  /** Whether the shopper may change the quantity: false when it is fixed or the ERP calculates it. Independent of `selected`. */
+  quantityEditable: boolean;
   unitPrice: PriceType | null;
   discountPercent: number | null;
   product: ConfigurationOptionProductType | null;
@@ -99,9 +101,6 @@ export type ConfigurationOptionGroupType = {
   available: boolean;
   minSelections: number | null;
   maxSelections: number | null;
-  minQuantity: number | null;
-  maxQuantity: number | null;
-  quantityEditable: boolean;
   sortIndex: number | null;
   /** Selected three levels deep. */
   optionGroups: ConfigurationOptionGroupType[];

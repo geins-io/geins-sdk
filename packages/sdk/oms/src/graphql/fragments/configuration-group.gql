@@ -9,9 +9,6 @@ fragment CpqGroupFields on CpqOptionGroupType {
   available
   minSelections
   maxSelections
-  minQuantity
-  maxQuantity
-  quantityEditable
   sortIndex
   options {
     ...CpqOption

@@ -28,6 +28,7 @@ function wireOption(overrides: Record<string, unknown> = {}) {
     defaultQuantity: 1,
     minQuantity: null,
     maxQuantity: '10',
+    quantityEditable: true,
     unitPrice: price,
     discountPercent: '25',
     product: null,
@@ -93,9 +94,6 @@ function wireConfiguration(overrides: Record<string, unknown> = {}) {
             available: true,
             minSelections: 1,
             maxSelections: 1,
-            minQuantity: null,
-            maxQuantity: null,
-            quantityEditable: false,
             sortIndex: 2,
             messages: null,
             optionGroups: null,
@@ -122,6 +120,34 @@ describe('parseConfiguration', () => {
     expect(option.discountPercent).toBe(25);
     expect(doc.sections[0].variables[0].min).toBe(100);
     expect(doc.sections[0].variables[0].max).toBe(2000);
+  });
+
+  it("reads whether each option's quantity can be changed", () => {
+    const optionOf = (overrides: Record<string, unknown>) =>
+      parseConfiguration(
+        wireConfiguration({
+          sections: [
+            {
+              ...wireConfiguration().sections[0],
+              optionGroups: [
+                { ...wireConfiguration().sections[0]!.optionGroups[0], options: [wireOption(overrides)] },
+              ],
+            },
+          ],
+        }),
+      )!.sections[0].optionGroups[0].options[0];
+
+    expect(optionOf({ quantityEditable: true }).quantityEditable).toBe(true);
+    expect(optionOf({ quantityEditable: false }).quantityEditable).toBe(false);
+    expect(optionOf({ quantityEditable: null }).quantityEditable).toBe(false);
+  });
+
+  it('leaves the quantity fields off an option group', () => {
+    const group = parseConfiguration(wireConfiguration())!.sections[0].optionGroups[0];
+
+    expect(group).not.toHaveProperty('quantityEditable');
+    expect(group).not.toHaveProperty('minQuantity');
+    expect(group).not.toHaveProperty('maxQuantity');
   });
 
   it('keeps a missing Decimal as null and an unreadable one as null', () => {
