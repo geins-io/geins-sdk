@@ -165,6 +165,29 @@ describe('graphql documents', () => {
     expect(fields).not.toContain('product');
   });
 
+  function configurationFragmentFields(name: string): string[] {
+    const document = toDocument(queries.configurationGet);
+    const found = document.definitions.find(
+      (d): d is FragmentDefinitionNode => d.kind === 'FragmentDefinition' && d.name.value === name,
+    );
+    if (!found) throw new Error(`no fragment ${name}`);
+    return found.selectionSet.selections.flatMap((s) => (s.kind === 'Field' ? [s.name.value] : []));
+  }
+
+  it("selects whether an option's quantity can be changed on the option", () => {
+    expect(configurationFragmentFields('CpqOption')).toEqual(
+      expect.arrayContaining(['minQuantity', 'maxQuantity', 'quantityEditable']),
+    );
+  });
+
+  // Deprecated on the group; selecting them blocks their removal from the API.
+  it('selects no quantity fields on an option group', () => {
+    const fields = configurationFragmentFields('CpqGroupFields');
+    expect(fields).not.toContain('quantityEditable');
+    expect(fields).not.toContain('minQuantity');
+    expect(fields).not.toContain('maxQuantity');
+  });
+
   const checkoutDocuments = documents.filter(([, document]) =>
     fragmentNames(document).includes('OmsCheckout'),
   );

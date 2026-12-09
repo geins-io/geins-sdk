@@ -3958,13 +3958,13 @@ type CpqOptionGroupType {
   maxSelections: Int
 
   """The lowest quantity an option in this group takes"""
-  minQuantity: Decimal
+  minQuantity: Decimal @deprecated(reason: "Use minQuantity and maxQuantity on each option.")
 
   """The highest quantity an option in this group takes"""
-  maxQuantity: Decimal
+  maxQuantity: Decimal @deprecated(reason: "Use minQuantity and maxQuantity on each option.")
 
   """'true' when the shopper may set an option's quantity in this group"""
-  quantityEditable: Boolean!
+  quantityEditable: Boolean! @deprecated(reason: "Use quantityEditable on each option.")
 
   """
   Orders this group against every other member of the same parent, its sibling groups and, where the parent is a section, that section's variables and nested sections. Sort those on sortIndex, nulls last, and render them in that order. Null on every member means no order was reported, so keep the order the lists arrive in.
@@ -4027,6 +4027,11 @@ type CpqOptionType {
 
   """The highest quantity this option takes"""
   maxQuantity: Decimal
+
+  """
+  'true' when the shopper may change this option's quantity, between minQuantity and maxQuantity. 'false' when the quantity is fixed or the ERP calculates it. It does not depend on whether the option is selected.
+  """
+  quantityEditable: Boolean!
 
   """
   What one of this option costs according to the ERP, and what the cart is charged for it. cpq reports net only, so the inc-VAT side is worked out here from the configured article's VAT rate in this market, not this option's own product's, because the configured product is invoiced as one line. It equals the net where the configured article carries no rate. This is not product.unitPrice.

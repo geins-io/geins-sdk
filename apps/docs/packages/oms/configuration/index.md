@@ -161,7 +161,8 @@ A session's `sections` hold its variables and option groups, and option groups h
 - **Visibility:** hide a section whose `visible` is `false`; disable a variable, option group or option whose `available` is `false`.
 - **Read-only:** a variable or option with `readOnly: true` cannot be edited, and a change to it is refused. A `LOCK` you send yourself does not make an option read-only.
 - **Lock:** a `LOCK` keeps the option from being changed by later rule cascades.
-- **Option groups:** `minSelections` and `maxSelections` give the selection rules (`maxSelections: 1` is single-select); `quantityEditable`, with `minQuantity` and `maxQuantity`, says whether and how far a quantity can change.
+- **Option groups:** `minSelections` and `maxSelections` give the selection rules (`maxSelections: 1` is single-select).
+- **Option quantity:** an option's `quantityEditable` says whether the shopper may change its quantity, and its `minQuantity` and `maxQuantity` say how far. It is `false` when the quantity is fixed or the ERP calculates it, and it does not depend on `selected`, so show a quantity control on a selected option whose `quantityEditable` is `true`. A selected option's quantity is never below 1: 0 deselects it.
 - **Add to cart:** enable it only when the session's `isValid` is `true`.
 - **Option prices:** `option.unitPrice` is the ERP price the cart charges. `option.product` is the matching Geins catalogue product, often `null`, and its own price is not the CPQ price. Its `productImages` carry `fileName` and `url`, the asset library URL, which is `null` for an image outside the library.
 

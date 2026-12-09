@@ -15,6 +15,7 @@ fragment CpqOption on CpqOptionType {
   defaultQuantity
   minQuantity
   maxQuantity
+  quantityEditable
   unitPrice {
     ...OmsPrice
   }
