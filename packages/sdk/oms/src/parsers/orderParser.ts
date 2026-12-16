@@ -3,6 +3,7 @@ import type {
   OrderSummaryType,
   PaymentDetailsType,
   RefundType,
+  SalesAttributionType,
   ShippingDetailType,
 } from '@geins/core';
 import { findObjectWithProperty } from '@geins/core';
@@ -13,6 +14,7 @@ import type {
   GeinsRefundTypeType,
   GeinsShippingDetailTypeType,
   GeinsPaymentDetailsTypeType,
+  GeinsSalesAttributionType,
 } from '@geins/types';
 import { parseCart } from './cartParser';
 import { parseAddress, parsePrice } from './sharedParsers';
@@ -106,6 +108,7 @@ export function parseOrderSummary(data: unknown, locale: string): OrderSummaryTy
     publicId: String(orderSummary.publicId),
     quotationId: orderSummary.quotationId ?? undefined,
     quotationNumber: orderSummary.quotationNumber ?? undefined,
+    sales: parseSalesAttribution(orderSummary.sales ?? undefined),
     billingAddress: parseAddress(orderSummary.billingAddress ?? undefined),
     shippingAddress: parseAddress(orderSummary.shippingAddress ?? undefined),
     cart: parseCart(orderSummary.cart, locale),
@@ -119,6 +122,24 @@ export function parseOrderSummary(data: unknown, locale: string): OrderSummaryTy
     fromBalanceFormatted: orderSummary.fromBalanceFormatted ?? undefined,
     refunds: parseRefunds(orderSummary.refunds ?? undefined),
     shippingDetails: parseShippingDetails(orderSummary.shippingDetails ?? undefined),
+  };
+}
+
+/**
+ * Parses who an order is attributed to, leaving out each field the API answers null for.
+ * @param data - Raw sales attribution data.
+ * @returns The attribution, or undefined if the order has none.
+ */
+export function parseSalesAttribution(data?: GeinsSalesAttributionType): SalesAttributionType | undefined {
+  if (!data) {
+    return undefined;
+  }
+  return {
+    ...(data.repId != null && { repId: data.repId }),
+    ...(data.repName != null && { repName: data.repName }),
+    ...(data.organizationId != null && { organizationId: data.organizationId }),
+    ...(data.organizationName != null && { organizationName: data.organizationName }),
+    ...(data.districtId != null && { districtId: data.districtId }),
   };
 }
 
