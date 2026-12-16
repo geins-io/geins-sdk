@@ -2240,6 +2240,8 @@ type OrderType {
   quotationId: Guid
   """The number of the quotation the order was finalized from, or null for an order that did not come from one."""
   quotationNumber: String
+  """Who the order is attributed to, read from the order's sales fields, the sales columns the order is stored with. Null when the order has none. The rep's and organization's names are the sales rep's current ones, read from wholesale."""
+  sales: SalesAttribution
   billingAddress: AddressType
   shippingAddress: AddressType
   cart: CartType
@@ -3081,6 +3083,23 @@ type RelatedProductType {
   Product parameter groups. The availability of data in this field needs to be configured.
   """
   parameterGroups: [ParameterGroupType]
+}
+
+type SalesAttribution {
+  """The id of the sales organization. Null when the sale is not a sales rep's"""
+  organizationId: Int
+
+  """The name of the sales organization. On a quotation the name when the sale was attributed. On an order the organization's current name, read through the sales rep, and null when the rep was deleted, has moved to another organization, or could not be read"""
+  organizationName: String
+
+  """The id of the sales rep. Null when the sale is not a sales rep's"""
+  repId: Int
+
+  """The name of the sales rep. On a quotation the name when the sale was attributed. On an order the rep's current name, and null when the rep was deleted or could not be read"""
+  repName: String
+
+  """The id of the company's sales district. Null when the company is in none"""
+  districtId: Int
 }
 
 type ShippingDetailType {

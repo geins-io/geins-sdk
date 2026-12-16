@@ -21,6 +21,13 @@ fragment OrderSummary on OrderType {
   publicId
   quotationId
   quotationNumber
+  sales {
+    repId
+    repName
+    organizationId
+    organizationName
+    districtId
+  }
   billingAddress {
     ...OmsAddress
   }

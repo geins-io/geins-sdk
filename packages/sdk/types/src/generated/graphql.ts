@@ -1970,6 +1970,8 @@ export interface GeinsOrderTypeType {
   /** The number of the quotation the order was finalized from, or null for an order that did not come from one. */
   quotationNumber?: Maybe<Scalars['String']['output']>;
   refunds?: Maybe<Array<Maybe<GeinsRefundTypeType>>>;
+  /** Who the order is attributed to, read from the order's sales fields, the sales columns the order is stored with. Null when the order has none. The rep's and organization's names are the sales rep's current ones, read from wholesale. */
+  sales?: Maybe<GeinsSalesAttributionType>;
   shippingAddress?: Maybe<GeinsAddressTypeType>;
   shippingDetails?: Maybe<Array<Maybe<GeinsShippingDetailTypeType>>>;
   shippingFee?: Maybe<GeinsPriceTypeType>;
@@ -2584,6 +2586,19 @@ export interface GeinsRelatedProductTypeType {
   skus?: Maybe<Array<Maybe<GeinsSkuTypeType>>>;
   /** Product price */
   unitPrice?: Maybe<GeinsPriceTypeType>;
+}
+
+export interface GeinsSalesAttributionType {
+  /** The id of the company's sales district. Null when the company is in none */
+  districtId?: Maybe<Scalars['Int']['output']>;
+  /** The id of the sales organization. Null when the sale is not a sales rep's */
+  organizationId?: Maybe<Scalars['Int']['output']>;
+  /** The name of the sales organization. On a quotation the name when the sale was attributed. On an order the organization's current name, read through the sales rep, and null when the rep was deleted, has moved to another organization, or could not be read */
+  organizationName?: Maybe<Scalars['String']['output']>;
+  /** The id of the sales rep. Null when the sale is not a sales rep's */
+  repId?: Maybe<Scalars['Int']['output']>;
+  /** The name of the sales rep. On a quotation the name when the sale was attributed. On an order the rep's current name, and null when the rep was deleted or could not be read */
+  repName?: Maybe<Scalars['String']['output']>;
 }
 
 export interface GeinsShippingDetailTypeType {
@@ -8063,6 +8078,13 @@ export type GeinsOrderSummaryType = {
   quotationNumber?: string | null,
   fromBalance: number,
   fromBalanceFormatted?: string | null,
+  sales?: {
+    repId?: number | null,
+    repName?: string | null,
+    organizationId?: number | null,
+    organizationName?: string | null,
+    districtId?: number | null
+  } | null,
   billingAddress?: {
     firstName: string,
     lastName: string,
@@ -27786,6 +27808,13 @@ export type GeinsGetOrderPublicType = {
     quotationNumber?: string | null,
     fromBalance: number,
     fromBalanceFormatted?: string | null,
+    sales?: {
+      repId?: number | null,
+      repName?: string | null,
+      organizationId?: number | null,
+      organizationName?: string | null,
+      districtId?: number | null
+    } | null,
     billingAddress?: {
       firstName: string,
       lastName: string,
@@ -29761,6 +29790,7 @@ export type GeinsGetOrderPublicType = {
  * @property {Guid} [quotationId] - The ID of the quotation the order was finalized from, or null for an order that did not come from one.
  * @property {string} [quotationNumber] - The number of the quotation the order was finalized from, or null for an order that did not come from one.
  * @property {Array<(RefundType|null|undefined)>} [refunds]
+ * @property {SalesAttribution} [sales] - Who the order is attributed to, read from the order's sales fields, the sales columns the order is stored with. Null when the order has none. The rep's and organization's names are the sales rep's current ones, read from wholesale.
  * @property {AddressType} [shippingAddress]
  * @property {Array<(ShippingDetailType|null|undefined)>} [shippingDetails]
  * @property {PriceType} [shippingFee]
@@ -30163,6 +30193,15 @@ export type GeinsGetOrderPublicType = {
  * @property {string} [secondaryImage] - Product secondary image
  * @property {Array<(SkuType|null|undefined)>} [skus] - Product SKUs
  * @property {PriceType} [unitPrice] - Product price
+ */
+
+/**
+ * @typedef {Object} SalesAttribution
+ * @property {number} [districtId] - The id of the company's sales district. Null when the company is in none
+ * @property {number} [organizationId] - The id of the sales organization. Null when the sale is not a sales rep's
+ * @property {string} [organizationName] - The name of the sales organization. On a quotation the name when the sale was attributed. On an order the organization's current name, read through the sales rep, and null when the rep was deleted, has moved to another organization, or could not be read
+ * @property {number} [repId] - The id of the sales rep. Null when the sale is not a sales rep's
+ * @property {string} [repName] - The name of the sales rep. On a quotation the name when the sale was attributed. On an order the rep's current name, and null when the rep was deleted or could not be read
  */
 
 /**

@@ -188,6 +188,19 @@ describe('graphql documents', () => {
     expect(fields).not.toContain('maxQuantity');
   });
 
+  it('selects who the order is attributed to on the order read', () => {
+    const selections: string[][] = [];
+    visit(toDocument(queries.orderGet), {
+      Field(node) {
+        if (node.name.value !== 'sales') return;
+        selections.push(
+          (node.selectionSet?.selections ?? []).flatMap((s) => (s.kind === 'Field' ? [s.name.value] : [])),
+        );
+      },
+    });
+    expect(selections).toEqual([['repId', 'repName', 'organizationId', 'organizationName', 'districtId']]);
+  });
+
   const checkoutDocuments = documents.filter(([, document]) =>
     fragmentNames(document).includes('OmsCheckout'),
   );
