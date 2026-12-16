@@ -37,3 +37,14 @@ if (orderSummary?.quotationId) {
   console.log(`From quotation ${orderSummary.quotationNumber}`);
 }
 ```
+
+### Who the order is attributed to
+
+`sales` says who the order is attributed to: the sales rep (`repId`, `repName`), the rep's sales organization (`organizationId`, `organizationName`) and the company's sales district (`districtId`). `sales` is `undefined` when the order has no attribution, and each field is `undefined` where the API has none. An order that is not a sales rep's can still carry `sales` with only `districtId`, so tell a rep's order by its rep. The names are the rep's and the organization's current ones: `repName` is `undefined` when the rep was deleted or could not be read, and `organizationName` also when the rep has moved to another organization.
+
+```typescript
+const { repName, organizationName } = orderSummary?.sales ?? {};
+if (repName) {
+  console.log(`Attributed to ${[repName, organizationName].filter(Boolean).join(', ')}`);
+}
+```

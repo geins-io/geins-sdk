@@ -39,6 +39,25 @@ export type RefundType = {
   vat: number;
 };
 
+/**
+ * Who an order is attributed to. Every field is `undefined` where the API has none.
+ */
+export type SalesAttributionType = {
+  /** The sales rep; `undefined` when the sale is not a sales rep's. */
+  repId?: number;
+  /** The rep's current name; `undefined` when the rep was deleted or could not be read. */
+  repName?: string;
+  /** The sales organization; `undefined` when the sale is not a sales rep's. */
+  organizationId?: number;
+  /**
+   * The organization's current name, read through the rep; `undefined` when the rep was deleted,
+   * has moved to another organization, or could not be read.
+   */
+  organizationName?: string;
+  /** The company's sales district; `undefined` when the company is in none. */
+  districtId?: number;
+};
+
 export type OrderSummaryType = {
   id?: string;
   customerId?: string;
@@ -55,6 +74,11 @@ export type OrderSummaryType = {
   /** The quotation the order was finalized from, if any. */
   quotationId?: string;
   quotationNumber?: string;
+  /**
+   * Who the order is attributed to; `undefined` when the order has no attribution. It can be set
+   * on an order that is not a sales rep's, carrying only `districtId`.
+   */
+  sales?: SalesAttributionType;
   billingAddress?: AddressType;
   shippingAddress?: AddressType;
   cart?: CartType;

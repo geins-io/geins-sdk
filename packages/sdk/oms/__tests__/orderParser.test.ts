@@ -199,6 +199,76 @@ describe('orderParser', () => {
       expect(result!.quotationNumber).toBeUndefined();
     });
 
+    it("maps the sales attribution of a rep's order", () => {
+      const input = {
+        __typename: 'OrderType',
+        id: 1262,
+        customerId: 1001,
+        status: 'pending',
+        publicId: 'PUB-1262',
+        sales: {
+          repId: 8,
+          repName: 'Rep Eight',
+          organizationId: 3,
+          organizationName: 'Agent AB',
+          districtId: 5,
+        },
+      };
+      const result = parseOrderSummary(input as any, 'sv-SE');
+      expect(result!.sales).toEqual({
+        repId: 8,
+        repName: 'Rep Eight',
+        organizationId: 3,
+        organizationName: 'Agent AB',
+        districtId: 5,
+      });
+    });
+
+    it('maps the null fields of a sales attribution to undefined', () => {
+      const input = {
+        __typename: 'OrderType',
+        id: 55,
+        customerId: 100,
+        status: 'shipped',
+        publicId: 'PUB-55',
+        sales: {
+          repId: null,
+          repName: null,
+          organizationId: null,
+          organizationName: null,
+          districtId: 5,
+        },
+      };
+      const result = parseOrderSummary(input as any, 'sv-SE');
+      expect(result!.sales).toEqual({ districtId: 5 });
+      expect(Object.keys(result!.sales!)).toEqual(['districtId']);
+    });
+
+    it('maps a null sales attribution to undefined', () => {
+      const input = {
+        __typename: 'OrderType',
+        id: 55,
+        customerId: 100,
+        status: 'shipped',
+        publicId: 'PUB-55',
+        sales: null,
+      };
+      const result = parseOrderSummary(input as any, 'sv-SE');
+      expect(result!.sales).toBeUndefined();
+    });
+
+    it('leaves sales undefined when the response has none', () => {
+      const input = {
+        __typename: 'OrderType',
+        id: 55,
+        customerId: 100,
+        status: 'shipped',
+        publicId: 'PUB-55',
+      };
+      const result = parseOrderSummary(input as any, 'sv-SE');
+      expect(result!.sales).toBeUndefined();
+    });
+
     it('leaves quotationId and quotationNumber undefined when the response has neither', () => {
       const input = {
         __typename: 'OrderType',
